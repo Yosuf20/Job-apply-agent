@@ -47,9 +47,20 @@ def _merge_bullet(original: str, returned: str | None):
     
     return clean_returned
 
+def _tailored_bullet(content, lookup: dict) -> list[TailoredBullet]:
+
+    final_bullets = []
+    for b in content.bullets:
+        final_text = _merge_bullet(b.text, lookup.get(b.source_id))
+        final_bullets.append(TailoredBullet(
+            source_id=b.source_id,
+            text=final_text
+        ))
+
+    return final_bullets
 
 
-def merge(selection : Selection, llm_out: _LLMOut, cfg):
+def merge(selection : Selection, llm_out: _LLMOut, cfg, job_id: str, role_label: str, skills: list[str]) -> TailoredResume:
     returned = {}
     for b in llm_out.bullet:
         returned.setdefault(
@@ -60,40 +71,30 @@ def merge(selection : Selection, llm_out: _LLMOut, cfg):
     final_exp = []
 
     for content in selection.selected_projects:
-        final_bullets = []
-        for b in content.bullets:
-            final_text = _merge_bullet(b.text, returned.get(b.source_id, b.text))
-            final_bullets.extend(TailoredBullet(
-                source_id=b.source_id,
-                text=final_text
-            ))
-        final_project.extend(TailoredProject(
+        obj = _tailored_bullet(content, returned)
+        final_project.append(TailoredProject(
+            bullets=obj,
             name=content.name,
-            tech=content.tech,
-            bullets=final_bullets
+            tech=content.tech
         ))
 
     for content in selection.selected_experience:
-            final_bullets = []
-            for b in content.bullets:
-                final_text = _merge_bullet(b.text, returned.get(b.source_id, b.text))
-                final_bullets.extend(TailoredBullet(
-                    source_id=b.source_id,
-                    text=final_text
-                ))
-            final_project.extend(TailoredExperience(
-                name=content.name,
-                tech=content.tech,
-                bullets=final_bullets
+            obj = _tailored_bullet(content, returned)
+            final_exp.append(TailoredExperience(
+                company=content.company,
+                start=content.start,
+                end=content.end,
+                title=content.title,       
+                bullets=obj
             ))
 
-        
-
     
-            
-
     return TailoredResume(
-        summary=_safe_summary()
-
+        job_id=job_id,
+        role_label=role_label,
+        summary=_safe_summary(llm_out.summary, selection=selection),
+        skills=skills,
+        experience=final_exp,
+        projects=final_project
     )
 
