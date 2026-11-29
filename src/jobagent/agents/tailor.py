@@ -60,7 +60,7 @@ def _tailored_bullet(content, lookup: dict) -> list[TailoredBullet]:
     return final_bullets
 
 
-def merge(selection : Selection, llm_out: _LLMOut, cfg, job_id: str, role_label: str, skills: list[str]) -> TailoredResume:
+def merge(selection : Selection, llm_out: _LLMOut, job_id: str, role_label: str, skills: list[str]) -> TailoredResume:
     returned = {}
     for b in llm_out.bullet:
         returned.setdefault(
