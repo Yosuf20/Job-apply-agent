@@ -1,7 +1,9 @@
 from pydantic import BaseModel
-from jobagent.models import Selection, SelectedBullet, TailoredBullet, TailoredResume, TailoredProject, TailoredExperience
+from jobagent.models import Selection, TailorInput, TailoredBullet, TailoredResume, TailoredProject, TailoredExperience
 from jobagent.tailoring.selector import select_content
 from jobagent.text_utils import numbers, clean
+from jobagent.agents.base import Agent
+
 
 """Notes
 in this we are validating against the original and the model produces which is rewrite
@@ -14,13 +16,16 @@ class _LLMOut(BaseModel):
     summary: str
     bullet: list[TailoredBullet]
 
-selection = select_content()
-
 
 def _safe_summary(summary: str, selection: Selection) -> str:
     t_bullet = [bull.text for proj in selection.selected_projects for bull in proj.bullets]
+    t_bull_exp = [bull.text for exp in selection.selected_experience for bull in exp.bullets]
+
     total_no = []
     for text in t_bullet:
+        no_curr = numbers(text)
+        total_no.extend(no_curr)
+    for text in t_bull_exp:
         no_curr = numbers(text)
         total_no.extend(no_curr)
 
