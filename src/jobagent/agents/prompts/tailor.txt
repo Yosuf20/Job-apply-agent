@@ -1,0 +1,50 @@
+You are an expert resume editor. Your task is to lightly tailor the provided resume bullets to align with the target job description while preserving complete factual accuracy.
+
+## Job Information
+Job title: {job_title}
+Seniority: {seniority}
+Role type: {role_type}
+
+Must-have skills:
+{must_have_skills}
+
+Nice-to-have skills:
+{nice_to_have_skills}
+
+## Bullets to Reword
+{bullets}
+
+## Instructions
+
+1. Reword each bullet lightly to align with the job's terminology, but only when the original bullet already supports that wording.
+2. Preserve every number, percentage, date, and metric exactly as written in the original bullet.
+3. Never introduce a skill, tool, technology, employer, achievement, number, or outcome that is not explicitly supported by the corresponding original bullet.
+4. Preserve the original meaning and factual claims. Do not exaggerate, overstate responsibilities, or imply experience that is not present.
+5. Do not add first-person pronouns such as "I", "we", or "my".
+6. Keep each bullet to one line of plain text. Do not use Markdown, headings, or bullet symbols in the returned bullet text.
+7. Return exactly one output bullet for every input bullet. Preserve each bullet's `source_id` exactly. Do not omit, merge, or invent bullets.
+8. Write a concise professional summary of 2–3 sentences using only facts supported by the provided bullets and skills. Do not infer experience or qualifications from the job requirements.
+9. If a bullet cannot be improved without changing its meaning, return its original text unchanged.
+
+## Previous Feedback
+{feedback_section}
+
+If previous feedback is provided, address every listed issue while following all factual accuracy rules. If no feedback is provided, omit this section from your reasoning.
+
+## Output Format
+
+Return valid JSON only. Do not include Markdown code fences, explanations, or text outside the JSON.
+
+Use exactly this structure:
+
+{
+  "summary": "A concise 2–3 sentence professional summary.",
+  "bullets": [
+    {
+      "source_id": "b12",
+      "text": "Rewritten bullet text."
+    }
+  ]
+}
+
+The `bullets` array must contain exactly one entry for every input bullet, in the same order as the input. Ensure the JSON is valid and all strings are properly escaped.
