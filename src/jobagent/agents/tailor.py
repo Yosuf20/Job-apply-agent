@@ -69,7 +69,7 @@ def _tailored_bullet(content, lookup: dict) -> list[TailoredBullet]:
 
 def merge(selection : Selection, llm_out: _LLMOut, job_id: str, role_label: str, skills: list[str]) -> TailoredResume:
     returned = {}
-    for b in llm_out.bullet:
+    for b in llm_out.bullets:
         returned.setdefault(
             b.source_id, b.text
         )
@@ -110,7 +110,7 @@ class TailorAgent(Agent[TailorInput, TailoredResume]):
     tier = 'strong'
     system_prompt = _PROMPT_PATH.read_text(encoding="utf-8")
     input_type = TailorInput
-    output_type = TailoredResume
+    output_type = _LLMOut
 
     def __init__(self, client, selection):
         if not selection:
