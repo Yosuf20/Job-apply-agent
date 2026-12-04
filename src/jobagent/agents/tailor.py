@@ -112,13 +112,23 @@ class TailorAgent(Agent[TailorInput, TailoredResume]):
     input_type = TailorInput,
     output_type = TailoredResume
 
-    def __init__(self, client):
-        
+    def __init__(self, client, selection):
+        if not selection:
+            raise ValueError("Pls give selection")
         super().__init__(client)
+        self.selection = selection
 
     def build_prompt(self, input_data: TailorInput):
-        selection = select_content()
-        return super().build_prompt(input_data)
+        selection = select_content(input_data.profile, input_data.requirements, self.selection)
+        return (
+            f"Job description: {input_data.job_description}\n"
+            f"Seniority: {input_data.requirements.seniority}\n" 
+            f"Role type: {input_data.requirements.role_type}\n" 
+            f"Must-have skills: {input_data.requirements.must_have_skills}\n" 
+            f"Nice-to-have skills: {input_data.requirements.nice_to_have_skills}\n" 
+            f"Previous feedback: {input_data.feedback}\n"
+            f"Bullets to reword: {selection.bullet_to_list()}"
+        )
 
     def run(self, input: TailorInput) -> TailoredResume:
         pass
