@@ -1,6 +1,6 @@
 from pydantic import BaseModel
 from jobagent.models import Selection, TailorInput, TailoredBullet, TailoredResume, TailoredProject, TailoredExperience
-from jobagent.tailoring.selector import select_content
+from jobagent.tailoring.selector import select_content, order_skills
 from jobagent.text_utils import numbers, clean
 from jobagent.agents.base import Agent
 from pathlib import Path
@@ -15,7 +15,7 @@ GROWTH_CAP = 1.4
 
 class _LLMOut(BaseModel):
     summary: str
-    bullet: list[TailoredBullet]
+    bullets: list[TailoredBullet]
 
 
 
@@ -106,10 +106,10 @@ def merge(selection : Selection, llm_out: _LLMOut, job_id: str, role_label: str,
 
 
 class TailorAgent(Agent[TailorInput, TailoredResume]):
-    name = "TailorAgent",
-    tier = 'strong',
-    system_prompt = _PROMPT_PATH,
-    input_type = TailorInput,
+    name = "TailorAgent"
+    tier = 'strong'
+    system_prompt = _PROMPT_PATH.read_text(encoding="utf-8")
+    input_type = TailorInput
     output_type = TailoredResume
 
     def __init__(self, client, selection):
@@ -118,7 +118,7 @@ class TailorAgent(Agent[TailorInput, TailoredResume]):
         super().__init__(client)
         self.limits = selection
 
-    def build_prompt(self, input_data: TailorInput):
+    def build_prompt(self, input_data: TailorInput) -> str:
         selection = select_content(input_data.profile, input_data.requirements, self.limits)
         return (
             f"Job description: {input_data.job_description}\n"
@@ -130,5 +130,16 @@ class TailorAgent(Agent[TailorInput, TailoredResume]):
             f"Bullets to reword: {selection.bullet_to_list()}"
         )
 
-    def run(self, input: TailorInput) -> TailoredResume:
-        pass
+    def run(self, input_data: TailorInput) -> TailoredResume:
+        selection = select_content(input_data.profile, input_data.requirements, self.limits)
+        model_output = super().run(input_data)           
+        return merge(
+            selection=selection, 
+            llm_out=model_output, 
+            job_id=input_data.job_id, 
+            role_label=input_data.requirements.role_type,
+            skills=order_skills(input_data.profile, input_data.requirements)
+        )
+    
+         
+         
