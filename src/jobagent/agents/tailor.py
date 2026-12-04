@@ -94,7 +94,6 @@ def merge(selection : Selection, llm_out: _LLMOut, job_id: str, role_label: str,
                 title=content.title,       
                 bullets=obj
             ))
-
     
     return TailoredResume(
         job_id=job_id,
@@ -104,6 +103,7 @@ def merge(selection : Selection, llm_out: _LLMOut, job_id: str, role_label: str,
         experience=final_exp,
         projects=final_project
     )
+
 
 class TailorAgent(Agent[TailorInput, TailoredResume]):
     name = "TailorAgent",
