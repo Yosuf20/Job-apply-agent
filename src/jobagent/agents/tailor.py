@@ -116,10 +116,10 @@ class TailorAgent(Agent[TailorInput, TailoredResume]):
         if not selection:
             raise ValueError("Pls give selection")
         super().__init__(client)
-        self.selection = selection
+        self.limits = selection
 
     def build_prompt(self, input_data: TailorInput):
-        selection = select_content(input_data.profile, input_data.requirements, self.selection)
+        selection = select_content(input_data.profile, input_data.requirements, self.limits)
         return (
             f"Job description: {input_data.job_description}\n"
             f"Seniority: {input_data.requirements.seniority}\n" 
