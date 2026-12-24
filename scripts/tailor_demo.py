@@ -1,9 +1,9 @@
+from jobagent.agents.extractor import ExtractorAgent
+from jobagent.agents.tailor import TailorAgent
 from jobagent.config import get_settings
 from jobagent.discovery.service import discover, load_sources
 from jobagent.llm.client import LLMTransientError, StructuredOutputError, get_client
-from jobagent.models import load_profile, SelectionLimits, TailorInput
-from jobagent.agents.extractor import ExtractorAgent
-from jobagent.agents.tailor import TailorAgent
+from jobagent.models import SelectionLimits, TailorInput, load_profile
 
 
 def main():
