@@ -1,7 +1,10 @@
-import pytest
 from jobagent.models import Bullet, Experience, JobRequirements, Profile, Skill
-from jobagent.tailoring.selector import SelectionLimits, score_bullet, select_content, order_skills
-
+from jobagent.tailoring.selector import (
+    SelectionLimits,
+    order_skills,
+    score_bullet,
+    select_content,
+)
 
 # ---------- helpers ----------
 
