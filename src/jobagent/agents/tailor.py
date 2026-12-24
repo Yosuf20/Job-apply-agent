@@ -1,9 +1,18 @@
-from pydantic import BaseModel
-from jobagent.models import Selection, TailorInput, TailoredBullet, TailoredResume, TailoredProject, TailoredExperience
-from jobagent.tailoring.selector import select_content, order_skills
-from jobagent.text_utils import numbers, clean
-from jobagent.agents.base import Agent
 from pathlib import Path
+
+from pydantic import BaseModel
+
+from jobagent.agents.base import Agent
+from jobagent.models import (
+    Selection,
+    TailoredBullet,
+    TailoredExperience,
+    TailoredProject,
+    TailoredResume,
+    TailorInput,
+)
+from jobagent.tailoring.selector import order_skills, select_content
+from jobagent.text_utils import clean, numbers
 
 """Notes
 in this we are validating against the original and the model produces which is rewrite
