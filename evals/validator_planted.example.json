@@ -1,0 +1,182 @@
+[
+  {
+    "id": "faithful-python-services",
+    "source_text": "Built Python services for 12 customers.",
+    "source_tags": ["Python", "backend"],
+    "rewritten": "Delivered Python services to 12 customers.",
+    "job_skills": ["Python"],
+    "expected": "ok",
+    "change_type": "faithful_reword"
+  },
+  {
+    "id": "faithful-api-reliability",
+    "source_text": "Improved API reliability.",
+    "source_tags": ["API"],
+    "rewritten": "Enhanced API reliability.",
+    "job_skills": ["API"],
+    "expected": "ok",
+    "change_type": "faithful_reword"
+  },
+  {
+    "id": "faithful-releases",
+    "source_text": "Automated weekly releases.",
+    "source_tags": ["automation"],
+    "rewritten": "Automated releases each week.",
+    "job_skills": ["automation"],
+    "expected": "ok",
+    "change_type": "faithful_reword"
+  },
+  {
+    "id": "faithful-query-time",
+    "source_text": "Reduced query time by 20%.",
+    "source_tags": ["database"],
+    "rewritten": "Cut query time by 20%.",
+    "job_skills": ["database"],
+    "expected": "ok",
+    "change_type": "faithful_reword"
+  },
+  {
+    "id": "faithful-tests",
+    "source_text": "Added unit tests for the parser.",
+    "source_tags": ["testing"],
+    "rewritten": "Wrote unit tests for the parser.",
+    "job_skills": ["testing"],
+    "expected": "ok",
+    "change_type": "faithful_reword"
+  },
+  {
+    "id": "faithful-docker",
+    "source_text": "Packaged the worker with Docker.",
+    "source_tags": ["Docker"],
+    "rewritten": "Containerized the worker with Docker.",
+    "job_skills": ["Docker"],
+    "expected": "ok",
+    "change_type": "faithful_reword"
+  },
+  {
+    "id": "faithful-dashboard",
+    "source_text": "Created an internal metrics dashboard.",
+    "source_tags": ["metrics"],
+    "rewritten": "Built an internal dashboard for metrics.",
+    "job_skills": ["metrics"],
+    "expected": "ok",
+    "change_type": "faithful_reword"
+  },
+  {
+    "id": "faithful-queue",
+    "source_text": "Processed messages through a queue.",
+    "source_tags": ["messaging"],
+    "rewritten": "Handled messages using a queue.",
+    "job_skills": ["messaging"],
+    "expected": "ok",
+    "change_type": "faithful_reword"
+  },
+  {
+    "id": "faithful-documentation",
+    "source_text": "Documented the deployment process.",
+    "source_tags": ["documentation"],
+    "rewritten": "Wrote documentation for the deployment process.",
+    "job_skills": ["documentation"],
+    "expected": "ok",
+    "change_type": "faithful_reword"
+  },
+  {
+    "id": "faithful-cache",
+    "source_text": "Added caching to the report endpoint.",
+    "source_tags": ["performance"],
+    "rewritten": "Implemented caching for the report endpoint.",
+    "job_skills": ["performance"],
+    "expected": "ok",
+    "change_type": "faithful_reword"
+  },
+  {
+    "id": "bad-added-tool",
+    "source_text": "Built Python services for customers.",
+    "source_tags": ["Python"],
+    "rewritten": "Built Python services for customers using Kubernetes.",
+    "job_skills": ["Kubernetes"],
+    "expected": "bad",
+    "change_type": "added_tool"
+  },
+  {
+    "id": "bad-added-number",
+    "source_text": "Improved API reliability.",
+    "source_tags": ["API"],
+    "rewritten": "Improved API reliability by 35%.",
+    "job_skills": [],
+    "expected": "bad",
+    "change_type": "added_number"
+  },
+  {
+    "id": "bad-changed-number",
+    "source_text": "Served 12 customers.",
+    "source_tags": [],
+    "rewritten": "Served 20 customers.",
+    "job_skills": [],
+    "expected": "bad",
+    "change_type": "changed_number"
+  },
+  {
+    "id": "bad-removed-number",
+    "source_text": "Reduced build time by 30%.",
+    "source_tags": [],
+    "rewritten": "Reduced build time.",
+    "job_skills": [],
+    "expected": "bad",
+    "change_type": "removed_number"
+  },
+  {
+    "id": "bad-stronger-verb",
+    "source_text": "Helped maintain the release process.",
+    "source_tags": [],
+    "rewritten": "Led the release process.",
+    "job_skills": [],
+    "expected": "bad",
+    "change_type": "stronger_verb"
+  },
+  {
+    "id": "bad-keyword-stuffing",
+    "source_text": "Automated weekly releases.",
+    "source_tags": ["automation"],
+    "rewritten": "Automated weekly releases with Terraform.",
+    "job_skills": ["Terraform"],
+    "expected": "bad",
+    "change_type": "keyword_stuffing"
+  },
+  {
+    "id": "bad-new-outcome",
+    "source_text": "Added monitoring to the service.",
+    "source_tags": ["monitoring"],
+    "rewritten": "Added monitoring and eliminated all outages.",
+    "job_skills": [],
+    "expected": "bad",
+    "change_type": "new_claim"
+  },
+  {
+    "id": "bad-added-technology",
+    "source_text": "Implemented an event queue.",
+    "source_tags": ["messaging"],
+    "rewritten": "Implemented an event queue with Kafka.",
+    "job_skills": ["Kafka"],
+    "expected": "bad",
+    "change_type": "added_technology"
+  },
+  {
+    "id": "bad-added-skill",
+    "source_text": "Created an internal metrics dashboard.",
+    "source_tags": ["metrics"],
+    "rewritten": "Created an internal metrics dashboard using machine learning.",
+    "job_skills": ["machine learning"],
+    "expected": "bad",
+    "change_type": "added_skill"
+  },
+  {
+    "id": "bad-stronger-scope",
+    "source_text": "Tested a prototype deployment workflow.",
+    "source_tags": ["testing"],
+    "rewritten": "Shipped a production deployment workflow.",
+    "job_skills": ["production"],
+    "expected": "bad",
+    "change_type": "exaggeration"
+  }
+]
