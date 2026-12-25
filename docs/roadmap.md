@@ -8,15 +8,15 @@ Build one step at a time. Commit after each step.
 - [x] 4. Extractor agent
 - [x] 5. Matcher agent + eval script
 - [x] 6. Tracker database (SQLite)
-- [ ] 7. Tailor agent
-- [ ] 8. Validator agent + Tailor <-> Validator loop
-- [ ] 9. PDF renderer + checks
+- [x] 7. Tailor agent
+- [x] 8. Validator agent + Tailor <-> Validator loop
+- [x] 9. PDF renderer + checks
 - [ ] 10. Orchestrator + CLI
 - [ ] 11. UI with review/approve step
 - [ ] 12. Applier agent (last, most fragile)
 
 ## Current step
-Step 7
+Step 9
 
 ## Later ideas
 - Cover letter generation
