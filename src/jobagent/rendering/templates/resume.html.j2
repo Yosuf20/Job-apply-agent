@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>{{ profile.name }} - Resume</title>
+    <style>
+      {{ css | safe }}
+      :root { --resume-font-size: {{ options.font_size_pt }}pt; }
+    </style>
+  </head>
+  <body>
+    <header class="contact">
+      <h1>{{ profile.name }}</h1>
+      {% if profile.email %}<span>{{ profile.email }}</span>{% endif %}
+      {% if profile.phone %}<span>{{ profile.phone }}</span>{% endif %}
+      {% if profile.location %}<span>{{ profile.location }}</span>{% endif %}
+      {% for link in profile.links %}<a href="{{ link }}">{{ link }}</a>{% endfor %}
+    </header>
+
+    <main>
+      {% if resume.summary %}
+      <section>
+        <h2>Summary</h2>
+        <p>{{ resume.summary }}</p>
+      </section>
+      {% endif %}
+
+      {% if resume.skills %}
+      <section>
+        <h2>Skills</h2>
+        <p>{{ resume.skills | join(", ") }}</p>
+      </section>
+      {% endif %}
+
+      {% if resume.experience %}
+      <section>
+        <h2>Experience</h2>
+        {% for job in resume.experience %}
+        <article>
+          <h3>{{ job.title }} - {{ job.company }}</h3>
+          <p class="dates">{{ format_date(job.start) }} - {{ format_date(job.end) }}</p>
+          {% for bullet in job.bullets %}<p class="bullet">- {{ bullet.text }}</p>{% endfor %}
+        </article>
+        {% endfor %}
+      </section>
+      {% endif %}
+
+      {% if resume.projects %}
+      <section>
+        <h2>Projects</h2>
+        {% for project in resume.projects %}
+        <article>
+          <h3>{{ project.name }}</h3>
+          {% if project.tech %}<p class="tech">{{ project.tech | join(", ") }}</p>{% endif %}
+          {% for bullet in project.bullets %}<p class="bullet">- {{ bullet.text }}</p>{% endfor %}
+        </article>
+        {% endfor %}
+      </section>
+      {% endif %}
+
+      {% if profile.education %}
+      <section>
+        <h2>Education</h2>
+        {% for education in profile.education %}
+        <article>
+          <h3>{{ education.degree }} - {{ education.institution }}</h3>
+          <p class="dates">{{ format_date(education.start) }} - {{ format_date(education.end) }}</p>
+        </article>
+        {% endfor %}
+      </section>
+      {% endif %}
+    </main>
+  </body>
+</html>
