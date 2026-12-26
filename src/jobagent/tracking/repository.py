@@ -176,6 +176,24 @@ class TrackerRepository:
                 application.notes = notes
             application.updated_at = _utc_now()
 
+    def save_tailored_resume(self, job_id: str, resume_path: str) -> None:
+        """Persist a rendered resume path and tailored status atomically."""
+        target = ApplicationStatus.TAILORED
+        with self.session_factory() as session, session.begin():
+            self._require_job(session, job_id)
+            application = session.get(ApplicationTable, job_id)
+            if application is None:
+                raise ValueError(f"No application row exists for job '{job_id}'.")
+            current = self._parse_status(application.status)
+            if not self._status_allowed(current, target):
+                raise ValueError(
+                    f"Illegal status move for job '{job_id}': "
+                    f"{current.value} -> {target.value}."
+                )
+            application.resume_path = resume_path
+            application.status = target
+            application.updated_at = _utc_now()
+
     def list_jobs(
         self,
         status: ApplicationStatus | str | None = None,
