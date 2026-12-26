@@ -1,10 +1,18 @@
 """Pydantic data models for job application assistant."""
 
+from enum import Enum
 from pathlib import Path
 from typing import Any
 
 import yaml
-from pydantic import BaseModel, Field, model_validator
+from pydantic import (
+    BaseModel,
+    Field,
+    ValidationInfo,
+    computed_field,
+    field_validator,
+    model_validator,
+)
 
 
 class Bullet(BaseModel):
@@ -211,6 +219,70 @@ class TailorInput(BaseModel):
     feedback: list[str] = []
 
 
+class IssueKind(str, Enum):
+    UNKNOWN_SOURCE = "unknown_source"
+    WRONG_PARENT = "wrong_parent"
+    NUMBER_CHANGED = "number_changed"
+    UNSUPPORTED_TERM = "unsupported_term"
+    UNSUPPORTED_CLAIM = "unsupported_claim"
+    EXAGGERATION = "exaggeration"
+    UNKNOWN_SKILL = "unknown_skill"
+
+
+class ValidationIssue(BaseModel):
+    source_id: str | None
+    kind: IssueKind
+    message: str
+
+    @field_validator("message")
+    @classmethod
+    def message_names_source(cls, message: str, info: ValidationInfo) -> str:
+        source_id = info.data.get("source_id")
+        if source_id is not None and source_id not in message:
+            raise ValueError("message must include source_id")
+        return message
+
+
+class ValidationReport(BaseModel):
+    issues: list[ValidationIssue] = Field(default_factory=list)
+    keyword_coverage: float | None = None
+
+    @computed_field
+    @property
+    def passed(self) -> bool:
+        return not self.issues
+
+
+class TailoringOutcome(BaseModel):
+    resume: TailoredResume
+    report: ValidationReport
+    attempts: int
+    reverted_ids: list[str] = Field(default_factory=list)
+
+
+class RenderOptions(BaseModel):
+    page_size: str = "A4"
+    margin_top_mm: float = Field(default=14.0, gt=0)
+    margin_bottom_mm: float = Field(default=14.0, gt=0)
+    margin_left_mm: float = Field(default=14.0, gt=0)
+    margin_right_mm: float = Field(default=14.0, gt=0)
+    font_size_pt: float = Field(default=10.0, ge=9.5)
+
+
+class FitResult(BaseModel):
+    page_count: int
+    removed_ids: list[str] = Field(default_factory=list)
+    fits: bool
+
+
+class ParseCheckResult(BaseModel):
+    problems: list[str] = Field(default_factory=list)
+
+    @computed_field
+    @property
+    def ok(self) -> bool:
+        return not self.problems
+
 
 class ScoredBullet(BaseModel):
     bullet: Bullet
@@ -248,11 +320,9 @@ class SelectedProject(BaseModel):
 
 
 class Selection(BaseModel):
-    selected_experience : list[SelectedExperience]
-    selected_projects : list[SelectedProject]
+    selected_experience: list[SelectedExperience]
+    selected_projects: list[SelectedProject]
 
     def bullet_to_list(self) -> list[SelectedBullet]:
         flat = [b for e in self.selected_experience for b in e.bullets]
         return flat + [b for p in self.selected_projects for b in p.bullets]
-
-
