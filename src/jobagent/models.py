@@ -283,6 +283,23 @@ class ParseCheckResult(BaseModel):
     def ok(self) -> bool:
         return not self.problems
 
+class StageResult(BaseModel):
+    processed: int
+    skipped: int
+    failed: int
+    error: list[str]
+
+
+class JobState(BaseModel):
+    job_id: int
+    match_score: int
+    attempts: int
+    pdf_path: str | None = None
+    approved: bool
+
+class AgentRun(BaseModel):
+    pass
+
 
 class ScoredBullet(BaseModel):
     bullet: Bullet
