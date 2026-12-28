@@ -3,10 +3,18 @@ from jobagent.discovery.service import discover, load_sources
 from jobagent.tracking.repository import TrackerRepository 
 from jobagent.agents.extractor import ExtractorAgent
 from jobagent.agents.matcher import MatcherAgent
+from jobagent.agents.tailor import TailorAgent
+from jobagent.agents.validator import ValidatorAgent, validate, ValidationReport
+from jobagent.validation.loop import tailor_with_validation
 from jobagent.tracking.hashing import file_sha256, text_sha256
-from jobagent.llm.client import get_client, LLMError
-from jobagent.models import MatchInput
+from jobagent.llm.client import get_client, LLMError, LLMNonTransientError
+from jobagent.models import MatchInput, TailoredResume, load_profile, TailorInput, JobRequirements, Profile
 from pathlib import Path
+from jobagent.rendering.checks import (
+    check_parseable,
+    extract_text,
+    fit_to_one_page,
+)
 
 repository = TrackerRepository()
 
@@ -75,8 +83,49 @@ def match_pending(profile, limit):
     return len(matching)
 
 
-def tailor_job():
+def tailor_job(job_id) -> TailoredResume:
+    client = get_settings()
+    profile = load_profile(client.profile_path)
+    req = repository.get_requirements(job_id)
+    tailor = TailorAgent(client, limits)
+    validator = ValidatorAgent(client)
     
+    tailor_resume = tailor.run(
+        TailorInput(
+            profile=profile,
+            requirements=req,
+            job_id=job_id,
+            job_description=,
+            feedback=[]
+        )
+    )
+    def validate_function(
+        resume: TailoredResume,
+        profile: Profile,
+        requirements: JobRequirements,
+    ) -> ValidationReport:
+        report = validate(tailor_resume, profile, req, validator)
+        return report
 
-def render_job():
-    pass
+    try:
+        tailor_outcome = tailor_with_validation(
+            run_tailor=tailor.run,
+            validate_fn=validate_function,
+            inp=TailorInput(
+                profile=profile,
+                requirements=req,
+                job_id=job_id,
+                job_description=
+            ),
+            profile=profile,
+            requirements=req,
+        )
+    except (LLMNonTransientError, ValueError) as e:
+        print(f"Validation demo failed: {e}")
+
+    return tailor_outcome.resume
+
+def render_job(job_id):
+    tailored_resume = tailor_job(job_id)
+    client = get_settings()
+    profile = load_profile(client.profile_path)
