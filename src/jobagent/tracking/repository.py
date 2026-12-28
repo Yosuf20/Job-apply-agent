@@ -248,6 +248,16 @@ class TrackerRepository:
                 for job, app_status, score in rows
             ]
 
+    def get_job(self, job_id) -> Job:
+        """return job by its job_id"""
+        with self.session_factory() as session:
+            table = session.get(JobTable, job_id)
+
+            if table is None:
+                return None
+            
+        return self._to_job(table)
+
     def jobs_needing_extraction(self) -> list[Job]:
         """Return jobs without stored requirements."""
         with self.session_factory() as session:
