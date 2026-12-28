@@ -110,7 +110,8 @@ def merge(selection : Selection, llm_out: _LLMOut, job_id: str, role_label: str,
         summary=_safe_summary(llm_out.summary, selection=selection),
         skills=skills,
         experience=final_exp,
-        projects=final_project
+        projects=final_project,
+        score={bullet.source_id: bullet.score for bullet in selection.bullet_to_list()}
     )
 
 
