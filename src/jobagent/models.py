@@ -209,6 +209,7 @@ class TailoredResume(BaseModel):
     skills: list[str]
     experience: list[TailoredExperience]
     projects: list[TailoredProject]
+    score: dict[int, float] | None = None
 
 
 class TailorInput(BaseModel):
