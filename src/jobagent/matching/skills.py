@@ -23,6 +23,14 @@ def normalize(text: str) -> str:
     return " ".join(normalized.split())
 
 
+def contains_phrase(text: str, phrase: str) -> bool:
+    """Return whether a normalized phrase occurs as a whole-word match."""
+    normalized_phrase = normalize(phrase)
+    if not normalized_phrase:
+        return False
+    return f" {normalized_phrase} " in f" {normalize(text)} "
+
+
 def profile_skill_index(profile: Profile) -> set[str]:
     """Build normalized skill and bullet-text entries from a profile."""
     entries: set[str] = set()
@@ -43,12 +51,8 @@ def profile_skill_index(profile: Profile) -> set[str]:
 
 def skill_in_profile(skill: str, index: set[str] | Profile) -> bool:
     """Return whether a normalized skill occurs as a whole-word phrase."""
-    normalized_skill = normalize(skill)
-    if not normalized_skill:
-        return False
     entries = profile_skill_index(index) if isinstance(index, Profile) else index
-    pattern = re.compile(rf"(?<!\w){re.escape(normalized_skill)}(?!\w)")
-    return any(pattern.search(entry) is not None for entry in entries)
+    return any(contains_phrase(entry, skill) for entry in entries)
 
 
 def compare_skills(
